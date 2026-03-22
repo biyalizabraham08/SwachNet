@@ -3,6 +3,7 @@ import { ArrowRight, Play, CheckCircle2, Wifi, BarChart3, Truck, Zap, Activity, 
 import { useState, useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import InteractiveDemo from '../components/InteractiveDemo';
 
 const Landing = () => {
   const [typedText, setTypedText] = useState('');
@@ -81,10 +82,13 @@ const Landing = () => {
                   <span>See Live Dashboard</span>
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </button>
-                <button className="w-full sm:w-auto px-8 py-5 border-2 border-navy/10 text-navy font-black rounded-2xl text-lg hover:bg-navy/5 transition-colors flex items-center justify-center space-x-3">
+                <a 
+                  href="#demo"
+                  className="w-full sm:w-auto px-8 py-5 border-2 border-navy/10 text-navy font-black rounded-2xl text-lg hover:bg-navy/5 transition-colors flex items-center justify-center space-x-3"
+                >
                   <Play className="w-5 h-5 fill-navy" />
                   <span>Watch Demo</span>
-                </button>
+                </a>
               </div>
 
               <div className="flex items-center space-x-8 pt-8 border-t border-slate-200">
@@ -272,6 +276,8 @@ const Landing = () => {
             </motion.div>
          </div>
       </section>
+
+      <InteractiveDemo />
 
       {/* Impact Numbers */}
       <section id="impact" className="py-32 bg-navy text-white overflow-hidden relative">

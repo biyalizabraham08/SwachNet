@@ -69,9 +69,13 @@ const Navbar = () => {
               <Link to="/login" className="px-5 py-2 rounded-lg border-2 border-primary text-primary font-semibold hover:bg-primary/5 transition-colors">
                 Login
               </Link>
-              <button className="px-5 py-2.5 rounded-lg bg-primary text-white font-semibold hover:bg-primary-dark shadow-lg shadow-primary/20 transition-all active:scale-95">
+              <a 
+                href="#demo"
+                onClick={(e) => handleNavClick(e, '#demo')}
+                className="px-5 py-2.5 rounded-lg bg-primary text-white font-semibold hover:bg-primary-dark shadow-lg shadow-primary/20 transition-all active:scale-95"
+              >
                 Request Demo
-              </button>
+              </a>
             </div>
           </div>
 
@@ -115,9 +119,13 @@ const Navbar = () => {
                 >
                   Login
                 </Link>
-                <button className="w-full py-3 bg-primary text-white font-semibold rounded-lg">
+                <a 
+                  href="#demo"
+                  onClick={(e) => handleNavClick(e, '#demo')}
+                  className="w-full text-center py-3 bg-primary text-white font-semibold rounded-lg"
+                >
                   Demo
-                </button>
+                </a>
               </div>
             </div>
           </motion.div>
