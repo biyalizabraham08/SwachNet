@@ -1,0 +1,7 @@
+date,kabadiwala_id,kabadiwala_name,bin_id,location,material,weight_kg,rate_per_kg,value_rs,status
+2025-03-21,KAB_002,Kumar Scrap,BIN_005,Tower Park Entrance,PET Plastic,3.1,12,37,completed
+2025-03-21,KAB_001,Selvam Traders,BIN_006,Shanthi Colony Bus Stop,Mixed Paper,5.4,8,43,completed
+2025-03-19,KAB_002,Kumar Scrap,BIN_011,Kasturba Nagar Stop,Aluminum,0.9,95,86,completed
+2025-03-18,KAB_001,Selvam Traders,BIN_004,2nd Avenue Main Road,HDPE Plastic,2.8,18,50,completed
+2025-03-17,KAB_002,Kumar Scrap,BIN_010,Signal Junction,Mixed Metal,0.6,60,36,completed
+2025-03-16,KAB_001,Selvam Traders,BIN_012,LB Road Opposite Titan,PET Plastic,3.6,12,43,completed

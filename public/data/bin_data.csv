@@ -1,0 +1,84 @@
+timestamp,bin_id,location,distance_cm,fill_percent,event_type,worker_id,notes
+2025-03-21 06:00:00,BIN_004,2nd Avenue Main Road,46.8,6.4,sensor,,Morning baseline
+2025-03-21 07:30:00,BIN_004,2nd Avenue Main Road,42.1,15.8,sensor,,
+2025-03-21 09:00:00,BIN_004,2nd Avenue Main Road,37.4,25.2,sensor,,
+2025-03-21 11:00:00,BIN_004,2nd Avenue Main Road,34.0,32.0,sensor,,
+2025-03-21 13:00:00,BIN_004,2nd Avenue Main Road,29.5,41.0,sensor,,
+2025-03-21 15:00:00,BIN_004,2nd Avenue Main Road,33.5,33.0,collection,WKR_003,Collected by Murugan
+2025-03-21 17:00:00,BIN_004,2nd Avenue Main Road,46.2,7.6,sensor,,Post collection
+2025-03-21 19:00:00,BIN_004,2nd Avenue Main Road,40.1,19.8,sensor,,
+2025-03-21 21:00:00,BIN_004,2nd Avenue Main Road,35.8,28.4,sensor,,
+
+2025-03-21 06:00:00,BIN_005,Tower Park Entrance,47.1,5.8,sensor,,
+2025-03-21 08:00:00,BIN_005,Tower Park Entrance,41.3,17.4,sensor,,
+2025-03-21 10:00:00,BIN_005,Tower Park Entrance,33.8,32.4,sensor,,
+2025-03-21 12:00:00,BIN_005,Tower Park Entrance,25.2,49.6,sensor,,Lunch spike
+2025-03-21 14:00:00,BIN_005,Tower Park Entrance,18.9,62.2,sensor,,
+2025-03-21 16:00:00,BIN_005,Tower Park Entrance,13.1,73.8,sensor,,
+2025-03-21 18:00:00,BIN_005,Tower Park Entrance,8.4,83.2,alert,,OVERFLOW RISK
+2025-03-21 18:30:00,BIN_005,Tower Park Entrance,42.5,15.0,collection,WKR_003,Collected by Murugan
+2025-03-21 20:00:00,BIN_005,Tower Park Entrance,38.2,23.6,sensor,,
+2025-03-21 22:00:00,BIN_005,Tower Park Entrance,30.5,39.0,sensor,,
+
+2025-03-21 06:00:00,BIN_006,Shanthi Colony Bus Stop,48.1,3.8,sensor,,
+2025-03-21 08:00:00,BIN_006,Shanthi Colony Bus Stop,43.2,13.6,sensor,,
+2025-03-21 10:00:00,BIN_006,Shanthi Colony Bus Stop,36.4,27.2,sensor,,
+2025-03-21 12:00:00,BIN_006,Shanthi Colony Bus Stop,27.1,45.8,sensor,,
+2025-03-21 14:00:00,BIN_006,Shanthi Colony Bus Stop,19.3,61.4,sensor,,
+2025-03-21 16:00:00,BIN_006,Shanthi Colony Bus Stop,11.2,77.6,sensor,,
+2025-03-21 17:30:00,BIN_006,Shanthi Colony Bus Stop,7.5,85.0,alert,,OVERFLOW RISK
+2025-03-21 18:00:00,BIN_006,Shanthi Colony Bus Stop,43.8,12.4,collection,WKR_003,Collected by Murugan
+2025-03-21 20:00:00,BIN_006,Shanthi Colony Bus Stop,37.1,25.8,sensor,,
+2025-03-21 22:00:00,BIN_006,Shanthi Colony Bus Stop,28.4,43.2,sensor,,
+
+2025-03-21 06:00:00,BIN_010,Signal Junction,47.8,4.4,sensor,,
+2025-03-21 08:00:00,BIN_010,Signal Junction,44.2,11.6,sensor,,
+2025-03-21 10:00:00,BIN_010,Signal Junction,40.1,19.8,sensor,,
+2025-03-21 13:00:00,BIN_010,Signal Junction,36.3,27.4,sensor,,
+2025-03-21 16:00:00,BIN_010,Signal Junction,33.1,33.8,sensor,,
+2025-03-21 19:00:00,BIN_010,Signal Junction,30.5,39.0,sensor,,
+2025-03-21 22:00:00,BIN_010,Signal Junction,28.9,42.2,sensor,,
+
+2025-03-21 06:00:00,BIN_011,Kasturba Nagar Stop,46.5,7.0,sensor,,
+2025-03-21 08:00:00,BIN_011,Kasturba Nagar Stop,41.8,16.4,sensor,,
+2025-03-21 10:00:00,BIN_011,Kasturba Nagar Stop,35.2,29.6,sensor,,
+2025-03-21 12:00:00,BIN_011,Kasturba Nagar Stop,27.9,44.2,sensor,,
+2025-03-21 14:00:00,BIN_011,Kasturba Nagar Stop,21.4,57.2,sensor,,
+2025-03-21 16:00:00,BIN_011,Kasturba Nagar Stop,15.8,68.4,sensor,,
+2025-03-21 18:00:00,BIN_011,Kasturba Nagar Stop,11.2,77.6,sensor,,
+2025-03-21 20:00:00,BIN_011,Kasturba Nagar Stop,8.1,83.8,alert,,Approaching overflow
+2025-03-21 21:00:00,BIN_011,Kasturba Nagar Stop,42.1,15.8,collection,WKR_003,Collected by Murugan
+2025-03-21 22:00:00,BIN_011,Kasturba Nagar Stop,38.4,23.2,sensor,,
+
+2025-03-21 06:00:00,BIN_012,LB Road Opposite Titan,47.3,5.4,sensor,,
+2025-03-21 09:00:00,BIN_012,LB Road Opposite Titan,42.8,14.4,sensor,,
+2025-03-21 12:00:00,BIN_012,LB Road Opposite Titan,36.5,27.0,sensor,,
+2025-03-21 15:00:00,BIN_012,LB Road Opposite Titan,31.2,37.6,sensor,,
+2025-03-21 18:00:00,BIN_012,LB Road Opposite Titan,27.9,44.2,sensor,,
+2025-03-21 21:00:00,BIN_012,LB Road Opposite Titan,25.1,49.8,sensor,,
+
+2025-03-20 09:00:00,BIN_004,2nd Avenue Main Road,38.1,23.8,sensor,,Yesterday
+2025-03-20 14:00:00,BIN_004,2nd Avenue Main Road,22.4,55.2,sensor,,
+2025-03-20 17:00:00,BIN_004,2nd Avenue Main Road,34.5,31.0,collection,WKR_003,Collected by Murugan
+2025-03-20 20:00:00,BIN_004,2nd Avenue Main Road,40.2,19.6,sensor,,
+
+2025-03-20 10:00:00,BIN_005,Tower Park Entrance,35.2,29.6,sensor,,
+2025-03-20 14:00:00,BIN_005,Tower Park Entrance,18.1,63.8,sensor,,
+2025-03-20 17:00:00,BIN_005,Tower Park Entrance,9.2,81.6,alert,,
+2025-03-20 17:30:00,BIN_005,Tower Park Entrance,43.1,13.8,collection,WKR_003,Collected by Murugan
+
+2025-03-20 11:00:00,BIN_006,Shanthi Colony Bus Stop,32.4,35.2,sensor,,
+2025-03-20 15:00:00,BIN_006,Shanthi Colony Bus Stop,14.8,70.4,sensor,,
+2025-03-20 18:00:00,BIN_006,Shanthi Colony Bus Stop,8.1,83.8,alert,,
+2025-03-20 18:30:00,BIN_006,Shanthi Colony Bus Stop,44.2,11.6,collection,WKR_003,Collected by Murugan
+
+2025-03-19 13:00:00,BIN_010,Signal Junction,35.4,29.2,sensor,,
+2025-03-19 18:00:00,BIN_010,Signal Junction,28.1,43.8,sensor,,
+
+2025-03-19 10:00:00,BIN_011,Kasturba Nagar Stop,33.2,33.6,sensor,,
+2025-03-19 15:00:00,BIN_011,Kasturba Nagar Stop,16.4,67.2,sensor,,
+2025-03-19 18:00:00,BIN_011,Kasturba Nagar Stop,9.8,80.4,alert,,
+2025-03-19 19:00:00,BIN_011,Kasturba Nagar Stop,43.5,13.0,collection,WKR_003,Collected by Murugan
+
+2025-03-19 12:00:00,BIN_012,LB Road Opposite Titan,38.9,22.2,sensor,,
+2025-03-19 17:00:00,BIN_012,LB Road Opposite Titan,29.4,41.2,sensor,,
