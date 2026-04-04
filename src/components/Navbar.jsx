@@ -42,12 +42,8 @@ const Navbar = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
-          <Link to="/" className="flex items-center space-x-2 group">
-            <div className="relative">
-              <RefreshCw className="w-8 h-8 text-primary group-hover:rotate-180 transition-transform duration-500" />
-              <Wifi className="w-4 h-4 text-accent absolute -top-1 -right-1" />
-            </div>
-            <span className="text-2xl font-bold text-navy tracking-tight">SwachhNet</span>
+          <Link to="/" className="flex items-center group">
+            <img src="/favicon.png" alt="SwachhNet Smart & Clean Solution" className="h-[48px] w-auto group-hover:scale-[1.02] transition-transform duration-300 drop-shadow-sm object-contain" />
           </Link>
 
           {/* Desktop Nav */}

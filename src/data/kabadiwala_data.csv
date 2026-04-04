@@ -1,0 +1,7 @@
+date,kabadiwala_id,kabadiwala_name,bin_id,location,material,weight_kg,rate_per_kg,value_rs,status
+2025-03-21,KAB_001,Selvam Traders,BIN_001,Besant Nagar Beach Road,PET Plastic,4.2,12,50,completed
+2025-03-19,KAB_001,Selvam Traders,BIN_001,Besant Nagar Beach Road,Mixed Paper,6.8,8,54,completed
+2025-03-17,KAB_002,Kumar Scrap,BIN_001,Besant Nagar Beach Road,Aluminum,1.1,95,105,completed
+2025-03-15,KAB_001,Selvam Traders,BIN_001,Besant Nagar Beach Road,HDPE Plastic,3.5,18,63,completed
+2025-03-12,KAB_002,Kumar Scrap,BIN_001,Besant Nagar Beach Road,Mixed Metal,0.8,60,48,completed
+2025-03-10,KAB_001,Selvam Traders,BIN_001,Besant Nagar Beach Road,PET Plastic,3.9,12,47,completed

@@ -8,12 +8,8 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           {/* Brand Info */}
           <div className="col-span-1 md:col-span-1">
-            <div className="flex items-center space-x-2 mb-6">
-              <div className="relative">
-                <RefreshCw className="w-8 h-8 text-primary" />
-                <Wifi className="w-4 h-4 text-accent absolute -top-1 -right-1" />
-              </div>
-              <span className="text-2xl font-bold text-white tracking-tight">SwachhNet</span>
+            <div className="flex items-center space-x-2 mb-6 bg-white p-2 rounded-xl border border-white/5 w-fit">
+              <img src="/favicon.png" alt="SwachhNet" className="h-[36px] w-auto drop-shadow-sm object-contain" />
             </div>
             <p className="text-slate-400 mb-6 leading-relaxed">
               India's smartest waste network. Built in Chennai. 

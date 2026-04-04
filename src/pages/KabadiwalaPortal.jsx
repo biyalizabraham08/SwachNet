@@ -9,6 +9,9 @@ import { useCollection, addDocumentDirect } from '../hooks/useFirestore';
 import { MOCK_DATA } from '../data/mockData';
 import Toast from '../components/Toast';
 import { isFirebaseConfigured } from '../firebase';
+import SmartBinCard from '../components/SmartBinCard';
+import { useLiveBin } from '../hooks/useLiveBin';
+
 
 const Skeleton = ({ className = '' }) => <div className={`skeleton rounded-xl ${className}`} />;
 
@@ -86,6 +89,7 @@ const LogPickupModal = ({ onClose, onSubmit }) => {
 // ─── Kabadiwala Portal ────────────────────────────────────────────────────────
 const KabadiwalaPortal = () => {
   const { user, logout: onLogout } = useAuth();
+  const liveBin = useLiveBin(); // Real sensor — BIN_001
   const [showModal, setShowModal] = useState(false);
   const [isConfirmed, setIsConfirmed] = useState(false);
   const [toasts, setToasts] = useState([]);
@@ -140,9 +144,8 @@ const KabadiwalaPortal = () => {
         {/* Header */}
         <header className="p-6 pt-10 bg-navy text-white">
           <div className="flex justify-between items-center mb-6">
-            <div className="flex items-center space-x-2">
-              <Store className="w-6 h-6 text-primary" />
-              <span className="font-black text-xl tracking-tight">SwachhNet</span>
+            <div className="flex items-center bg-white p-1.5 rounded-[12px]">
+              <img src="/favicon.png" alt="SwachhNet" className="h-[28px] w-auto drop-shadow-sm object-contain" />
             </div>
             <button onClick={onLogout} className="p-2 bg-white/10 rounded-xl hover:bg-white/20 transition-colors">
               <LogOut className="w-5 h-5" />
@@ -190,6 +193,22 @@ const KabadiwalaPortal = () => {
               {isConfirmed ? <><CheckCircle2 className="w-6 h-6" /><span>Confirmed ✓</span></> : <span>Confirm Pickup</span>}
             </button>
           </motion.div>
+
+          {/* Live Sensor Bin */}
+          <SmartBinCard
+            binId="BIN_001"
+            location="Beach Road Entrance"
+            area="Besant Nagar"
+            fillPercent={liveBin.fillPercent ?? 0}
+            fillCm={liveBin.fillCm ?? 0}
+            status={liveBin.status}
+            connected={liveBin.connected}
+            loading={liveBin.loading}
+            lastUpdated={liveBin.lastUpdated}
+            binHeight={liveBin.BIN_HEIGHT_CM}
+            compact={true}
+            onDispatch={null}
+          />
 
           {/* Live Earnings Summary */}
           <div className="grid grid-cols-3 gap-3">

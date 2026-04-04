@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Building2, Users, Activity, AlertCircle, Package, PlusCircle,
   Map as MapIcon, Database, Terminal, ShieldAlert, Search,
-  UserPlus, X, CheckCircle2, LogOut, Wifi, RefreshCw, Loader2
+  UserPlus, X, CheckCircle2, LogOut, Wifi, RefreshCw, Loader2, ArrowRight
 } from 'lucide-react';
 import { useCollection, useUsers, addDocumentDirect, updateDocumentDirect } from '../hooks/useFirestore';
 import { seedAllData, isSeeded } from '../seedFirestore';
@@ -15,6 +15,9 @@ import { MapContainer, TileLayer, Marker, Popup, Circle, FeatureGroup, useMap } 
 import 'leaflet/dist/leaflet.css';
 import * as L from 'leaflet';
 import { useEffect } from 'react';
+import SmartBinCard from '../components/SmartBinCard';
+import { useLiveBin } from '../hooks/useLiveBin';
+
 
 // Fix for Leaflet marker icons
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
@@ -222,6 +225,7 @@ const AdminPanel = () => {
   const normalBinsCount = allBins.filter(b => b.status === "normal").length;
 
   const firebaseOk = isFirebaseConfigured();
+  const liveBin = useLiveBin(); // Real sensor — BIN_001
 
   // Real-time user list from Firestore
   const { users: allUsers, loading: usersLoading } = useUsers(null, [
@@ -318,12 +322,12 @@ const AdminPanel = () => {
       <header className="h-20 bg-slate-950 border-b border-white/5 flex items-center justify-between px-10">
         <div className="flex items-center space-x-6">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
-              <ShieldAlert className="w-6 h-6 text-white" />
+            <div className="bg-white p-2 rounded-xl flex items-center justify-center shadow-lg shadow-black/20">
+              <img src="/favicon.png" alt="SwachhNet Logo" className="h-[32px] w-auto drop-shadow-sm object-contain" />
             </div>
             <div>
-              <h1 className="text-xl font-black tracking-tight uppercase">SwachhNet <span className="text-primary">Admin</span></h1>
-              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Chennai Municipal Corporation</p>
+              <h1 className="text-xl font-black tracking-tight uppercase text-white">Admin Control</h1>
+              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-0.5">Chennai Municipal Corporation</p>
             </div>
           </div>
           <div className="h-8 w-px bg-white/10" />
@@ -365,6 +369,60 @@ const AdminPanel = () => {
         {/* ── OVERVIEW ─────────────────────────────────── */}
         {activeTab === 'overview' && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-10">
+            {/* Live Sensor BIN_001 Widget */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <SmartBinCard
+                binId="BIN_001"
+                location="Beach Road Entrance"
+                area="Besant Nagar"
+                fillPercent={liveBin.fillPercent ?? 0}
+                fillCm={liveBin.fillCm ?? 0}
+                status={liveBin.status}
+                connected={liveBin.connected}
+                loading={liveBin.loading}
+                lastUpdated={liveBin.lastUpdated}
+                binHeight={liveBin.BIN_HEIGHT_CM}
+                compact={false}
+                isAdmin={true}
+                onDispatch={async () => {
+                  addToast({ title: 'Dispatching...', message: 'Notifying Rajan Kumar for BIN_001...', type: 'info' });
+                  try {
+                    const res = await fetch('/api/send-dispatch-email', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ area: 'Besant Nagar', bins: [{ id: 'BIN_001', location: 'Beach Road Entrance', fill_percent: liveBin.fillPercent }] })
+                    });
+                    if (res.ok) addToast({ title: 'Dispatched ✓', message: 'Email sent to Rajan Kumar', type: 'success' });
+                    else addToast({ title: 'Failed', message: 'Email server error', type: 'error' });
+                  } catch(e) { addToast({ title: 'Error', message: 'Network error', type: 'error' }); }
+                }}
+              />
+              <div className="md:col-span-2 p-6 bg-slate-800/50 rounded-3xl border border-white/5 flex flex-col justify-center space-y-3">
+                <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Sensor Telemetry · REC001</p>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="p-4 bg-slate-900/60 rounded-2xl">
+                    <p className="text-[9px] font-black text-slate-600 uppercase tracking-widest mb-1">Fill Level</p>
+                    <p className={`text-3xl font-black ${liveBin.status === 'CRITICAL' ? 'text-red-400' : liveBin.status === 'WARNING' ? 'text-amber-400' : 'text-emerald-400'}`}>{liveBin.fillPercent ?? '—'}%</p>
+                  </div>
+                  <div className="p-4 bg-slate-900/60 rounded-2xl">
+                    <p className="text-[9px] font-black text-slate-600 uppercase tracking-widest mb-1">Fill Height</p>
+                    <p className="text-3xl font-black text-slate-200">{liveBin.fillCm ?? '—'} <span className="text-slate-500 text-sm font-normal">cm</span></p>
+                  </div>
+                  <div className="p-4 bg-slate-900/60 rounded-2xl">
+                    <p className="text-[9px] font-black text-slate-600 uppercase tracking-widest mb-1">Status</p>
+                    <p className={`text-lg font-black ${liveBin.status === 'CRITICAL' ? 'text-red-400' : liveBin.status === 'WARNING' ? 'text-amber-400' : 'text-emerald-400'}`}>{liveBin.status}</p>
+                  </div>
+                  <div className="p-4 bg-slate-900/60 rounded-2xl">
+                    <p className="text-[9px] font-black text-slate-600 uppercase tracking-widest mb-1">Connection</p>
+                    <div className={`flex items-center gap-2 ${liveBin.connected ? 'text-emerald-400' : 'text-slate-500'}`}>
+                      <div className={`w-2 h-2 rounded-full ${liveBin.connected ? 'bg-emerald-400 animate-pulse' : 'bg-slate-600'}`} />
+                      <span className="font-black text-sm">{liveBin.connected ? 'Online' : 'Offline'}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             {/* Stats */}
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
               {[
@@ -547,7 +605,34 @@ const AdminPanel = () => {
                                   <p className="text-[10px] text-slate-500 font-bold uppercase">Besant Nagar Lead</p>
                                 </div>
                               </div>
-                              <button className="w-full py-4 bg-primary text-white rounded-2xl font-black uppercase text-xs tracking-widest shadow-lg shadow-primary/20">Dispatch Worker</button>
+                              <button 
+                                onClick={async (e) => { 
+                                  e.stopPropagation(); 
+                                  const workerName = "Rajan Kumar";
+                                  const areaBins = allBins.filter(b => b.area === selectedArea);
+                                  addToast({ title: 'Dispatching...', message: `Notifying ${workerName} for ${selectedArea}...`, type: 'info' });
+                                  try {
+                                    const res = await fetch('/api/send-dispatch-email', {
+                                      method: 'POST',
+                                      headers: { 'Content-Type': 'application/json' },
+                                      body: JSON.stringify({ 
+                                        area: selectedArea, 
+                                        bins: areaBins.map(b => ({ id: b.id, location: b.location, fill_percent: b.fill })) 
+                                      })
+                                    });
+                                    if(res.ok) {
+                                      addToast({ title: 'Dispatched Successfully', message: `Email routing instruction sent to ${workerName}.`, type: 'success' });
+                                    } else {
+                                      addToast({ title: 'Dispatch Failed', message: `Server error sending email.`, type: 'error' });
+                                    }
+                                  } catch(err) {
+                                    addToast({ title: 'Dispatch Error', message: `Network error. Could not send email.`, type: 'error' });
+                                  }
+                                }}
+                                className="w-full py-4 bg-primary text-white rounded-2xl font-black uppercase text-xs tracking-widest shadow-lg shadow-primary/20"
+                              >
+                                Dispatch Worker
+                              </button>
                             </div>
                           </div>
                         </motion.div>
@@ -571,7 +656,7 @@ const AdminPanel = () => {
                     <table className="w-full text-left">
                       <thead>
                         <tr className="border-b border-white/5">
-                          {['Area', 'Ward', 'Bins', 'Avg Fill', 'Alerts', 'Assigned Worker', 'Status'].map(h => (
+                          {['Area', 'Ward', 'Bins', 'Avg Fill', 'Alerts', 'Assigned Worker', 'Status', 'Action'].map(h => (
                             <th key={h} className="px-6 py-4 text-[10px] font-black text-slate-500 uppercase tracking-widest">{h}</th>
                           ))}
                         </tr>
@@ -608,6 +693,35 @@ const AdminPanel = () => {
                                 <span className={`px-3 py-1 rounded-full text-[10px] font-black tracking-widest ${
                                   status === 'WARNING' ? 'bg-danger/20 text-danger' : status === 'CAUTION' ? 'bg-warning/20 text-warning' : 'bg-success/20 text-success'
                                 }`}>{status}</span>
+                              </td>
+                              <td className="px-6 py-5">
+                                <button 
+                                  onClick={async (e) => { 
+                                    e.stopPropagation(); 
+                                    addToast({ title: 'Dispatching...', message: `Notifying ${worker} for ${area.name}...`, type: 'info' });
+                                    try {
+                                      const res = await fetch('/api/send-dispatch-email', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({ 
+                                          area: area.name, 
+                                          bins: areaBins.map(b => ({ id: b.id, location: b.location, fill_percent: b.fill })) 
+                                        })
+                                      });
+                                      if(res.ok) {
+                                        addToast({ title: 'Dispatched Successfully', message: `Email routing instruction sent to ${worker}.`, type: 'success' });
+                                      } else {
+                                        addToast({ title: 'Dispatch Failed', message: `Server error sending email.`, type: 'error' });
+                                      }
+                                    } catch(err) {
+                                      addToast({ title: 'Dispatch Error', message: `Network error. Could not send email.`, type: 'error' });
+                                    }
+                                  }}
+                                  className="flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 border border-primary/20 rounded-md text-[10px] font-bold text-primary hover:bg-primary hover:text-white transition-all shadow-lg shadow-primary/5"
+                                >
+                                  <span className="hidden sm:inline">Dispatch</span>
+                                  <ArrowRight className="w-3 h-3" />
+                                </button>
                               </td>
                             </tr>
                           );

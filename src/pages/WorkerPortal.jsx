@@ -13,6 +13,9 @@ import { MapContainer, TileLayer, Marker, Polyline, useMap } from 'react-leaflet
 import 'leaflet/dist/leaflet.css';
 import * as L from 'leaflet';
 import Toast from '../components/Toast';
+import SmartBinCard from '../components/SmartBinCard';
+import { useLiveBin } from '../hooks/useLiveBin';
+
 
 // --- Constants ---
 const THEME = {
@@ -150,6 +153,7 @@ const MiniMap = ({ bins, onMarkerClick }) => {
 
 const WorkerPortal = () => {
   const { user, logout: onLogout } = useAuth();
+  const liveBin = useLiveBin(); // Real sensor — BIN_001
   const [activeTab, setActiveTab] = useState('home'); // home | alert | history | me
   const [currentScreen, setCurrentScreen] = useState('home'); // home | bin_detail | collection_confirmed
   const [selectedBin, setSelectedBin] = useState(null);
@@ -165,6 +169,7 @@ const WorkerPortal = () => {
   const { data: binEvents, loading: loadingEvents } = useCollection('bin_events', 'timestamp');
   const { data: alerts } = useCollection('alerts', 'timestamp');
   const { data: collections } = useCollection('collections_log', 'timestamp');
+
 
   // Process Bins: Get latest fill_percent per bin_id
   const bins = useMemo(() => {
@@ -356,7 +361,9 @@ const WorkerPortal = () => {
       {/* Header */}
       <header className="bg-[#14b8a6] p-4 flex justify-between items-center h-16 shrink-0">
         <div className="flex items-center space-x-2">
-          <span className="font-black text-xl tracking-tight">SwachhNet</span>
+          <div className="bg-white p-1 rounded-lg">
+            <img src="/favicon.png" alt="SwachhNet" className="h-[28px] w-auto drop-shadow-sm object-contain" />
+          </div>
           <span className="text-white/80 opacity-60 text-sm">|</span>
           <span className="text-sm font-bold truncate max-w-[150px]">{user?.name}</span>
         </div>
@@ -401,6 +408,22 @@ const WorkerPortal = () => {
                 </div>
               </div>
             </div>
+
+            {/* Live Sensor Bin */}
+            <SmartBinCard
+              binId="BIN_001"
+              location="Beach Road Entrance"
+              area="Besant Nagar"
+              fillPercent={liveBin.fillPercent ?? 0}
+              fillCm={liveBin.fillCm ?? 0}
+              status={liveBin.status}
+              connected={liveBin.connected}
+              loading={liveBin.loading}
+              lastUpdated={liveBin.lastUpdated}
+              binHeight={liveBin.BIN_HEIGHT_CM}
+              compact={true}
+              onDispatch={null}
+            />
 
             {todayRoute.length > 0 ? (
               <div className="space-y-8 pb-32">

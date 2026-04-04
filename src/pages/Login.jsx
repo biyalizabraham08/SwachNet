@@ -56,12 +56,8 @@ const Login = () => {
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/10 rounded-full blur-[100px] -ml-32 -mb-32 pointer-events-none" />
 
         <div className="relative z-10">
-          <Link to="/" className="flex items-center space-x-2 group mb-24 inline-flex">
-            <div className="relative">
-              <RefreshCw className="w-10 h-10 text-primary group-hover:rotate-180 transition-transform duration-500" />
-              <Wifi className="w-5 h-5 text-accent absolute -top-1 -right-1" />
-            </div>
-            <span className="text-3xl font-black tracking-tight">SwachhNet</span>
+          <Link to="/" className="flex items-center space-x-2 group mb-24 inline-flex bg-white/10 p-2 rounded-2xl backdrop-blur-sm border border-white/5 shadow-2xl">
+            <img src="/favicon.png" alt="SwachhNet Logo" className="h-[48px] w-auto drop-shadow-sm object-contain" />
           </Link>
 
           <h1 className="text-5xl lg:text-6xl font-black leading-tight mb-12">

@@ -15,8 +15,11 @@ import { useCollection, useBinEvents, useUsers, addDocumentDirect, updateDocumen
 import { isFirebaseConfigured } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import StatCard from '../components/StatCard';
-import BinCard from '../components/BinCard';
+import BinDataTable from '../components/BinDataTable';
 import Toast from '../components/Toast';
+import SmartBinCard from '../components/SmartBinCard';
+import { useLiveBin } from '../hooks/useLiveBin';
+
 
 const Skeleton = ({ className = '' }) => <div className={`skeleton rounded-xl ${className}`} />;
 
@@ -189,17 +192,31 @@ const OfficerDashboard = () => {
   const [activeTab, setActiveTab] = useState('overview');
   const [toasts, setToasts] = useState([]);
   const [showAddModal, setShowAddModal] = useState(false);
-  const [statusFilter, setStatusFilter] = useState('All');
-  const [sortBy, setSortBy] = useState('Fill %');
   const [selectedBinId, setSelectedBinId] = useState('BIN_003');
 
   const firebaseOk = isFirebaseConfigured();
+  const liveBin = useLiveBin(); // Real ultrasonic sensor — BIN_001
 
   // Real-time Firestore data
-  const { data: binEventsFirestore } = useBinEvents(selectedBinId, 72, []);
-  const { data: alerts } = useCollection('alerts', 'timestamp', []);
-  const { data: collectionsData } = useCollection('collections_log', 'timestamp', []);
+  const { events: binEventsFirestore = [], loading: binLoading } = useBinEvents(selectedBinId, 72, []);
+  const { data: alerts = [] } = useCollection('alerts', 'timestamp', []);
+  const { data: collectionsDataFirebase = [], loading: colLoading } = useCollection('collections_log', 'timestamp', []);
+  const { users = [], loading: usersLoading } = useUsers();
   
+  const collectionsData = collectionsDataFirebase.length > 0 ? collectionsDataFirebase : MOCK_DATA.collections;
+  const wardTeam = users.length > 0 ? users.filter(u => u.ward === 'Ward 42' && ['worker', 'kabadiwala'].includes(u.role)) : MOCK_DATA.workers;
+  
+  const binEvents = binEventsFirestore.length > 0 ? binEventsFirestore : [
+    { event_type: 'sensor', fill_percent: 20, timestamp: { toDate: () => new Date('2026-03-19T08:00:00') } },
+    { event_type: 'sensor', fill_percent: 45, timestamp: { toDate: () => new Date('2026-03-19T14:00:00') } },
+    { event_type: 'sensor', fill_percent: 75, timestamp: { toDate: () => new Date('2026-03-20T09:00:00') } },
+    { event_type: 'sensor', fill_percent: 90, timestamp: { toDate: () => new Date('2026-03-20T16:00:00') } },
+    { event_type: 'collection', timestamp: { toDate: () => new Date('2026-03-20T16:30:00') } },
+    { event_type: 'sensor', fill_percent: 10, timestamp: { toDate: () => new Date('2026-03-20T17:00:00') } },
+    { event_type: 'sensor', fill_percent: 30, timestamp: { toDate: () => new Date('2026-03-21T10:00:00') } },
+    { event_type: 'sensor', fill_percent: 65, timestamp: { toDate: () => new Date('2026-03-21T15:00:00') } }
+  ];
+
   const allBinsData = useMemo(() => {
     return MOCK_DATA.bins.map(bin => {
       // Small logic to simulate real-time variation if not on Firestore
@@ -207,22 +224,8 @@ const OfficerDashboard = () => {
     });
   }, []);
 
-  const filteredBins = useMemo(() => {
-    let result = [...allBinsData];
-    if (statusFilter !== 'All') {
-      result = result.filter(b => b.status === statusFilter.toLowerCase());
-    }
-    
-    result.sort((a, b) => {
-      if (sortBy === 'Fill %') return b.fillLevel - a.fillLevel;
-      if (sortBy === 'Area') return a.area.localeCompare(b.area);
-      if (sortBy === 'Bin ID') return a.id.localeCompare(b.id);
-      if (sortBy === 'Status') return a.status.localeCompare(b.status);
-      return 0;
-    });
+  const filteredBins = allBinsData; // We let BinDataTable handle filtering internal UI, or just pass all.
 
-    return result;
-  }, [allBinsData, statusFilter, sortBy]);
 
   const activeAlerts = allBinsData.filter(b => b.status === 'alert');
   const warningBins = allBinsData.filter(b => b.status === 'warning');
@@ -279,9 +282,8 @@ const OfficerDashboard = () => {
       <aside className="bg-navy text-white w-72 flex-shrink-0 hidden lg:flex flex-col z-40">
         <div className="p-8 pb-12">
           <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center"><Activity className="w-6 h-6 text-white" /></div>
-              <span className="text-2xl font-black tracking-tight">SwachhNet</span>
+            <div className="flex items-center bg-white p-2.5 rounded-2xl shadow-sm border border-slate-100/10">
+              <img src="/favicon.png" alt="SwachhNet Logo" className="h-[38px] w-auto object-contain" />
             </div>
             <FirebaseBanner configured={firebaseOk} />
           </div>
@@ -306,7 +308,22 @@ const OfficerDashboard = () => {
             ))}
           </nav>
         </div>
-        <div className="mt-auto p-8">
+        <div className="mt-auto p-8 space-y-4">
+          {/* Live Sensor Bin Widget */}
+          <SmartBinCard
+            binId="BIN_001"
+            location="Beach Road Entrance"
+            area="Besant Nagar"
+            fillPercent={liveBin.fillPercent ?? 0}
+            fillCm={liveBin.fillCm ?? 0}
+            status={liveBin.status}
+            connected={liveBin.connected}
+            loading={liveBin.loading}
+            lastUpdated={liveBin.lastUpdated}
+            binHeight={liveBin.BIN_HEIGHT_CM}
+            compact={true}
+            onDispatch={null}
+          />
           <button onClick={onLogout} className="w-full flex items-center space-x-4 p-4 text-slate-400 hover:text-white transition-colors">
             <LogOut className="w-5 h-5" /><span className="font-bold text-sm">Logout</span>
           </button>
@@ -379,7 +396,11 @@ const OfficerDashboard = () => {
                 </div>
                 <div className="h-72">
                   <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={MOCK_DATA.bins.find(b => b.id === selectedBinId)?.historicalData || MOCK_DATA.bins[0].historicalData}>
+                    <LineChart data={MOCK_DATA.bins.find(b => b.id === selectedBinId)?.historicalData || [
+                      { time: '08:00', level: 20 }, { time: '10:00', level: 35 }, 
+                      { time: '12:00', level: 60 }, { time: '14:00', level: 75 },
+                      { time: '16:00', level: 90 }, { time: '18:00', level: 10 }
+                    ]}>
                       <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
                       <XAxis dataKey="time" axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 700, fill: '#94a3b8' }} />
                       <YAxis domain={[0, 100]} axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 700, fill: '#94a3b8' }} />
@@ -391,68 +412,12 @@ const OfficerDashboard = () => {
                 </div>
               </div>
 
-              {/* Status Section with 15 Bins Grid */}
-              <div className="space-y-6">
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {[
-                      { l: 'All', c: 15 },
-                      { l: 'Alert', c: activeAlerts.length, color: 'text-danger bg-danger/10' },
-                      { l: 'Warning', c: warningBins.length, color: 'text-warning bg-warning/10' },
-                      { l: 'Normal', c: normalBins.length, color: 'text-success bg-success/10' }
-                    ].map(f => (
-                      <button 
-                        key={f.l} 
-                        onClick={() => setStatusFilter(f.l === 'Alert' ? 'alert' : f.l === 'Warning' ? 'warning' : f.l === 'Normal' ? 'normal' : 'All')}
-                        className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest flex items-center space-x-2 transition-all ${
-                          (statusFilter === f.l.toLowerCase() || (statusFilter === 'All' && f.l === 'All'))
-                            ? 'bg-navy text-white ring-2 ring-primary' 
-                            : 'bg-white text-slate-400 border border-slate-100 hover:bg-slate-50'
-                        }`}
-                      >
-                        <span className={statusFilter === f.l.toLowerCase() ? '' : f.color?.split(' ')[0]}>{f.l}</span>
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] ${statusFilter === f.l.toLowerCase() ? 'bg-white/20' : 'bg-slate-100'}`}>{f.c}</span>
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center space-x-4 w-full md:w-auto">
-                    <div className="flex items-center space-x-2 text-slate-400">
-                      <Filter className="w-4 h-4" />
-                      <span className="text-[10px] font-black uppercase tracking-widest">Sort:</span>
-                    </div>
-                    <select 
-                      value={sortBy} 
-                      onChange={(e) => setSortBy(e.target.value)}
-                      className="bg-white border-2 border-slate-100 px-4 py-2 rounded-xl text-xs font-black uppercase text-navy cursor-pointer outline-none focus:border-primary transition-all w-full md:w-48"
-                    >
-                      {['Fill %', 'Area', 'Bin ID', 'Status'].map(opt => (
-                        <option key={opt} value={opt}>{opt}</option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-12">
-                  <AnimatePresence>
-                    {filteredBins.map(bin => (
-                      <motion.div 
-                        key={bin.id}
-                        layout
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.95 }}
-                      >
-                        <BinCard 
-                          bin={bin} 
-                          compact={true} 
-                          onAction={() => addToast({ title: 'Alert Sent', message: `Worker dispatched for ${bin.id}`, type: 'success' })} 
-                        />
-                      </motion.div>
-                    ))}
-                  </AnimatePresence>
-                </div>
-              </div>
+              {/* Status Section with Bin Data Table */}
+              <BinDataTable 
+                bins={allBinsData} 
+                showActionColumn={false}
+                onAction={(type, bin) => addToast({ title: 'Alert Sent', message: `Worker dispatched for ${bin.id}`, type: 'success' })}
+              />
             </motion.div>
           )}
 
@@ -560,7 +525,7 @@ const OfficerDashboard = () => {
                   <h3 className="font-black text-navy uppercase tracking-widest text-sm mb-8">Collections Per Day</h3>
                   <div className="h-64">
                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={['2025-03-19', '2025-03-20', '2025-03-21'].map(d => ({
+                      <BarChart data={['2026-03-19', '2026-03-20', '2026-03-21'].map(d => ({
                         day: d.slice(5),
                         events: binEvents.filter(e => {
                           const date = e.timestamp?.toDate ? e.timestamp.toDate().toISOString().slice(0, 10) : '';

@@ -6,6 +6,7 @@ import OfficerDashboard from './pages/OfficerDashboard';
 import WorkerPortal from './pages/WorkerPortal';
 import KabadiwalaPortal from './pages/KabadiwalaPortal';
 import AdminPanel from './pages/AdminPanel';
+import DemoDashboard from './pages/DemoDashboard';
 import NotFound from './pages/NotFound';
 
 // Protected Route wrapper
@@ -22,6 +23,7 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
+      <Route path="/demo" element={<DemoDashboard />} />
       <Route path="/login" element={<Login />} />
 
       <Route path="/dashboard/officer" element={
